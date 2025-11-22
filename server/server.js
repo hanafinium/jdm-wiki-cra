@@ -1,11 +1,12 @@
 import "./loadEnvironment.js";
-import "./firebaseConfig.js";
+import "../src/firebase/firebaseConfig.js";
 import express from "express";
 import cors from "cors";
 import path from "path";
 import posts from "./routes/posts.js";
 import users from "./routes/users.js";
-import db from "./db/connection.js";
+import news from "./routes/news.js";
+//import db from "./db/connection.js";
 
 const PORT = process.env.PORT || 5000; //changed from 3000 to test proxying
 const app = express();
@@ -15,6 +16,7 @@ app.use(express.json());
 
 app.use("/api/users", users);
 app.use("/api/posts", posts);
+app.use("/api/news", news);
 
 /*app.get("/api", async (req, res) => {
   try {

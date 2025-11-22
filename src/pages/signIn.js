@@ -1,7 +1,9 @@
 import React from 'react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function SignIn() {
+    const navigate = useNavigate();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const signInFormSubmit = async (ev) => {
@@ -19,25 +21,25 @@ function SignIn() {
         }),
         });
         if (!response.ok) {
-        console.log("Unable to signup.");
+        console.log("Unable to signin.");
         return;
         }
-        console.log("Signed up successfully.");
         setEmail("");
         setPassword("");
+        navigate("/");
     } catch (error) {
         console.error(error);
     }
     };
 return(
-    <div id="form">
+    <form id="form" onSubmit={signInFormSubmit}>
     <div id="form-elem">
         <label for="email">Email</label>
         <input
         type="text"
         required
-        //value={email}
-        //onChange={(e) => setEmail(e.target.value)}
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
         ></input>
     </div>
     <div id="form-elem">
@@ -45,29 +47,26 @@ return(
         <input
         type="password"
         required
-        // value={password}
-        //onChange={(e) => setPassword(e.target.value)}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
         ></input>
     </div>
     <div>
         <button
         id="btn"
-        onClick={() => {
-            //auth.signInWithEmailAndPassword(email, password);
-            // clearForm();
-        }}
+        type="submit"
         >
         Sign In
         </button>
     </div>
     <p>
-        <a href="#">Forgot Password?</a>
+        <a href="/forgot-password">Forgot Password?</a>
     </p>
     <p>
         Not a user?
-        <a href="/signup"> Create Account</a>
+        <a href="/signup"><u>Create Account</u></a>
     </p>
-    </div>
+    </form>
 )
 }
 

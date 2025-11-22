@@ -56,13 +56,14 @@ function SignUp() {
     //   </div>
     //   <button type="submit">Register</button>
     // </form>
-    <div id="form">
+    <form id="form" onSubmit={signUpFormSubmit}>
     <div id="form-elem">
       <label for="email">Email</label>
       <input
         type="text"
         required
         value={email}
+        placeholder="example@mail.com"
         onChange={(e) => setEmail(e.target.value)}
       ></input>
     </div>
@@ -78,18 +79,15 @@ function SignUp() {
     <div>
       <button
         id="btn"
-        onClick={() => {
-          //auth.createUserWithEmailAndPassword(email, password);
-          //clearForm();
-        }}
+       type="submit"
       >
         Sign Up
       </button>
     </div>
     <p>
-      Already a user? <a href="/signin">Sign In</a>
+      Already a user? <a href="/signin"><u>Sign In</u></a>
     </p>
-  </div>
+  </form>
   );
 }
 

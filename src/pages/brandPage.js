@@ -1,7 +1,6 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import MainNavigation from "../components/mainNavigation/MainNavigation.js";
 import ModelDetails from "../components/ModelDetails/ModelDetails.js";
 
 function BrandPage() {
@@ -29,7 +28,6 @@ function BrandPage() {
   }, [brandId, modelFilter]);
   return (
     <React.Fragment>
-      <MainNavigation />
       <header className="brand-header">
         <h2>Brand: {brandId}</h2>
         <select
