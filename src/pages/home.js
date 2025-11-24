@@ -74,6 +74,8 @@ function Home() {
     performSearch(brandName);
   };
 
+  console.log(encodeURIComponent("^B6E!Ol1cc0USJ5ws1y4"));
+
   return (
     <div className="home-page">
       <div className="hero-section" style={{
