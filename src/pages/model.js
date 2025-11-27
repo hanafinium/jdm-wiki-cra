@@ -80,7 +80,7 @@ function Model() {
           margin: 0,
           color: "var(--color-text-primary)"
         }}>
-          {modelData.maker} <span style={{ color: "var(--color-accent)" }}>{modelData.model}</span>
+          {modelData?.maker?.toUpperCase()} <span style={{ color: "var(--color-accent)" }}>{modelData?.model?.toLowerCase()}</span>
         </h2>
         <p style={{ margin: "0.5rem 0 0 0", color: "var(--color-text-secondary)" }}>
           Technical Specifications & Engine Data

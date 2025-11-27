@@ -1,6 +1,5 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-// import { initializeApp } from "firebase-admin";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -21,11 +20,3 @@ const app = initializeApp(firebaseConfig);
 
 // Initialize Firebase Authentication and get a reference to the service
 export const auth = getAuth(app);
-
-// onAuthStateChanged(auth, (user) => {
-//   if (user) {
-//     console.log("User is signed in:", user.email);
-//   } else {
-//     console.log("User is signed out");
-//   }
-// });

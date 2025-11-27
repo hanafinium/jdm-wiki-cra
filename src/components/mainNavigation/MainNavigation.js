@@ -4,12 +4,11 @@ import { auth } from "../../firebase/firebaseConfig.js";
 import { UserContext } from "../../context/UserContext.js";
 
 function MainNavigation() {
-  const user = useContext(UserContext);
+  const { user } = useContext(UserContext);
 
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      window.location.reload();
     } catch (error) {
       console.error(error);
     }
@@ -29,7 +28,6 @@ function MainNavigation() {
         </h1>
 
         <div style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
-          {/* Placeholder for future nav items */}
           {user ? (
             <button onClick={handleLogout} className="btn btn-secondary" style={{ fontSize: "0.9rem" }}>Logout</button>
           ) : (

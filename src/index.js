@@ -16,11 +16,13 @@ import reportWebVitals from "./reportWebVitals.js";
 import ForgotPassowrd from "./pages/forgotPassword.js";
 import Footer from "./components/Footer/Footer.js";
 
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
+
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
   { path: "/posts/:brandId", element: <BrandPage /> },
   { path: "/posts/:brandId/:modelId", element: <Model /> },
-  { path: "/posts/add", element: <AddPost /> },
+  { path: "/posts/add", element: <ProtectedRoute><AddPost /></ProtectedRoute> },
   { path: "/signin", element: <SignIn /> },
   { path: "/signup", element: <SignUp /> },
   { path: "/forgot-password", element: <ForgotPassowrd /> },

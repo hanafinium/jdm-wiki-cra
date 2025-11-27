@@ -1,27 +1,27 @@
 import { createContext, useState, useEffect } from "react";
-import { onAuthStateChanged, getAuth } from "firebase/auth";
-//import {auth} from "../firebase/firebaseConfig.js"
+import { auth } from "../firebase/firebaseConfig.js";
+import { onAuthStateChanged } from "firebase/auth";
 
 export const UserContext = createContext();
-const auth = getAuth();
 
-export function UserProvider({children}) {
-    const [user, setUser] = useState(null);
-    useEffect(()=> {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser)=>{
-            if (currentUser) {
-                setUser(currentUser);
-                console.log(currentUser);
-              } else {
-                setUser(null);
-              }
-        });
-        return () => unsubscribe();
-    }, [auth]);
-    return (
-        <UserContext.Provider value={{ user }}>
-        {/* <UserContext.Provider value="user"> */}
-          {children}
-        </UserContext.Provider>
-      );
+export function UserProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        console.log("User is signed in:", currentUser.email);
+        setUser(currentUser);
+      } else {
+        console.log("User is signed out");
+        setUser(null);
+      }
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  return <UserContext.Provider value={{ user, loading }}>{children}</UserContext.Provider>;
 }
