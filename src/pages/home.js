@@ -1,7 +1,7 @@
-import React from "react";
 import { useState, useEffect } from "react";
 import Entry from "../components/Entry/Entry.js";
 import NewsSection from "../components/NewsSection/NewsSection.js";
+import { ArrowRight } from "lucide-react";
 
 // Import Logos
 import hondaLogo from "../logos/honda.png";
@@ -189,6 +189,29 @@ function Home() {
           {(searchResults || latest)?.map((item, index) => (
             <Entry key={index} item={item} />
           ))}
+          <div className="entry-card" style={{
+            border: "1px solid var(--color-border)",
+            borderRadius: "8px",
+            overflow: "hidden",
+            transition: "transform 0.2s, box-shadow 0.2s",
+            backgroundColor: "var(--color-surface)",
+            boxShadow: "0 2px 4px rgba(0,0,0,0.05)"
+          }}>
+            <a
+              href="/posts/add"
+              style={{ display: "block", textDecoration: "none", color: "inherit", textAlign: "center" }}
+            >
+              <div style={{ padding: "1.5rem" }}>
+                <h4 style={{ margin: "0 0 0.5rem 0", fontSize: "1.25rem", color: "var(--color-text-primary)" }}>
+                  Submit Entry
+                  <ArrowRight size={20} />
+                </h4>
+                <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--color-text-secondary)" }}>
+                  Add a new entry to the database
+                </p>
+              </div>
+            </a>
+          </div>
         </div>
 
         {searchResults && searchResults.length === 0 && (

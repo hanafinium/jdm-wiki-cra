@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { ExternalLink } from 'lucide-react';
 
 function NewsSection() {
     const [news, setNews] = useState([]);
@@ -36,7 +37,7 @@ function NewsSection() {
                     <div key={index} style={{ borderBottom: "1px solid var(--color-border)", padding: "1rem", marginBottom: "1rem" }}>
                         <h5>{article.title}</h5>
                         <p>{article.description}</p>
-                        <a href={article.url} target='_blank' rel='noreferrer'>full article</a>
+                        <a href={article.url} target='_blank' rel='noreferrer'>full article <ExternalLink size={14} /></a>
                     </div>
                 )
             })}
