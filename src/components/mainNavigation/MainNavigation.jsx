@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase/firebaseConfig.js";
-import { UserContext } from "../../context/UserContext.js";
+import { UserContext } from "../../context/UserContext.jsx";
 
 function MainNavigation() {
   const { user } = useContext(UserContext);

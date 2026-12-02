@@ -1,5 +1,5 @@
 import React from "react";
-import EngineDetails from "../EngineDetails/EngineDetails.js";
+import EngineDetails from "../EngineDetails/EngineDetails.jsx";
 
 function ModelDetails(props) {
   return (

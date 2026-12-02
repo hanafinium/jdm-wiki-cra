@@ -1,8 +1,7 @@
-import React from "react";
-
 function EngineDetails({ modelData, engineCode }) {
-  const engine = modelData.engine.find(
-    (engine) => engine.engineCode === engineCode
+  // console.log("model data:", modelData, engineCode);
+  const engine = modelData.engines.find(
+    (engine) => engine.engine_code === engineCode
   );
 
   const Row = ({ label, value }) => (
@@ -28,12 +27,12 @@ function EngineDetails({ modelData, engineCode }) {
       </div>
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <tbody>
-          <Row label="Engine Code" value={engine.engineCode} />
-          <Row label="Displacement" value={`${engine.engineDisplacement} cc`} />
-          <Row label="Horsepower" value={`${engine.engineHP} hp`} />
-          <Row label="Torque" value={`${engine.engineTorque} Nm`} />
+          <Row label="Engine Code" value={engine.engine_code} />
+          <Row label="Displacement" value={`${engine.displacement} cc`} />
+          <Row label="Horsepower" value={`${engine.horsepower} hp`} />
+          <Row label="Torque" value={`${engine.torque} Nm`} />
           <Row label="Cylinders" value={engine.cylinders} />
-          <Row label="Configuration" value={engine.engineConfiguration} />
+          <Row label="Configuration" value={engine.configuration} />
         </tbody>
       </table>
     </div>

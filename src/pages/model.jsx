@@ -1,8 +1,7 @@
-import React from "react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
-import EngineDetails from "../components/EngineDetails/EngineDetails.js";
+import EngineDetails from "../components/EngineDetails/EngineDetails.jsx";
 // import { ObjectId } from "mongodb";
 import { useNavigate } from 'react-router-dom';
 
@@ -126,9 +125,9 @@ function Model() {
             }}
           >
             <option value="">-- Select Engine --</option>
-            {modelData?.engine?.map((engine) => (
+            {modelData?.engines?.map((engine) => (
               <option key={engine.engineCode} value={engine.engineCode}>
-                {engine.engineCode}
+                {engine.engine_code}
               </option>
             ))}
           </select>
@@ -146,7 +145,7 @@ function Model() {
                 <h4 style={{ marginTop: 0, marginBottom: "1rem" }}>Edit Engine Details</h4>
 
                 {(() => {
-                  const engine = modelData.engine.find(e => e.engineCode === engineCode);
+                  const engine = modelData.engine.find(e => e.engine_code === engineCode);
                   return (
                     <div key={engineCode}>
                       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginBottom: "1rem" }}>
@@ -234,7 +233,7 @@ function Model() {
                     style={{
                       padding: "0.75rem 1.5rem",
                       fontSize: "1rem",
-                      backgroundColor: "var(--color-danger, #dc3545)", // Fallback to red if var not defined
+                      backgroundColor: "var(--color-danger, #dc3545)",
                       color: "white",
                       border: "none",
                       borderRadius: "4px",

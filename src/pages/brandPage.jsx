@@ -1,7 +1,7 @@
 import React from "react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import ModelDetails from "../components/ModelDetails/ModelDetails.js";
+import ModelDetails from "../components/ModelDetails/ModelDetails.jsx";
 
 function BrandPage() {
   const [brandData, setBrandData] = useState([]);

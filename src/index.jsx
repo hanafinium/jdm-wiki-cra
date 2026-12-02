@@ -3,20 +3,20 @@ import ReactDOM from "react-dom/client";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "./index.css";
-import MainNavigation from "./components/mainNavigation/MainNavigation.js";
-import Home from "./pages/home.js";
-import BrandPage from "./pages/brandPage.js";
-import Model from "./pages/model.js";
-import AddPost from "./pages/addPost.js";
-import SignIn from "./pages/signIn.js";
-import SignUp from "./pages/signUp.js";
-import { UserProvider } from "./context/UserContext.js";
+import MainNavigation from "./components/mainNavigation/MainNavigation.jsx";
+import Home from "./pages/home.jsx";
+import BrandPage from "./pages/brandPage.jsx";
+import Model from "./pages/model.jsx";
+import AddPost from "./pages/addPost.jsx";
+import SignIn from "./pages/signIn.jsx";
+import SignUp from "./pages/signUp.jsx";
+import { UserProvider } from "./context/UserContext.jsx";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import reportWebVitals from "./reportWebVitals.js";
-import ForgotPassowrd from "./pages/forgotPassword.js";
-import Footer from "./components/Footer/Footer.js";
+import ForgotPassowrd from "./pages/forgotPassword.jsx";
+import Footer from "./components/Footer/Footer.jsx";
 
-import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.js";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute.jsx";
 
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },

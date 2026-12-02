@@ -13,4 +13,6 @@
 .env.test.local
 .env.production.local
 
+test-db.js
+
 npm-debug.log*
